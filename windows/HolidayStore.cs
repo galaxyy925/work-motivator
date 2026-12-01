@@ -1,7 +1,7 @@
 using System.Net.Http.Json;
 using System.Text.Json.Serialization;
 
-namespace NiuMaWidget;
+namespace WorkMotivator;
 
 file sealed class HolidayResponse
 {
@@ -24,7 +24,7 @@ public static class HolidayStore
     private static HttpClient CreateClient()
     {
         var client = new HttpClient { Timeout = TimeSpan.FromSeconds(12) };
-        client.DefaultRequestHeaders.UserAgent.ParseAdd("NiuMaWidget/1.0");
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("WorkMotivator/1.0");
         return client;
     }
 

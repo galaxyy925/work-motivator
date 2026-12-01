@@ -5,15 +5,15 @@
     <key>CFBundleDevelopmentRegion</key>
     <string>zh_CN</string>
     <key>CFBundleDisplayName</key>
-    <string>牛马打气站</string>
+    <string>Work Motivator</string>
     <key>CFBundleExecutable</key>
-    <string>SalaryWidget</string>
+    <string>WorkMotivator</string>
     <key>CFBundleIdentifier</key>
-    <string>local.qoder.SalaryWidget</string>
+    <string>com.galaxyy925.workmotivator</string>
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>CFBundleName</key>
-    <string>牛马打气站</string>
+    <string>Work Motivator</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>

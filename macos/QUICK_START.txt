@@ -1,8 +1,8 @@
-牛马打气站 v1.0.0
+Work Motivator v1.0.0
 =================
 
 安装
-1. 将“牛马打气站.app”拖入“应用程序”目录，也可以放在其他位置。
+1. 将“Work Motivator.app”拖入“应用程序”目录，也可以放在其他位置。
 2. 首次运行时，如果 macOS 提示无法验证开发者，请在 Finder 中右键 App，选择“打开”，再次确认。
 3. 打开后点击右上角“设置”，填写自己的薪资、工时和假期规则。
 
@@ -18,7 +18,7 @@
 - 再次启动 App：屏幕外窗口会自动恢复到可见区域。
 
 个人配置仅保存在：
-~/Library/Application Support/牛马打气站/config.json
+~/Library/Application Support/WorkMotivator/config.json
 
 应用不会上传工资配置，但会尝试通过 GitHub 更新节假日数据。
 

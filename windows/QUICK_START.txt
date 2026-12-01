@@ -1,4 +1,4 @@
-牛马打气站 Windows 版 v1.0.0
+Work Motivator Windows 版 v1.0.0
 ================================
 
 系统要求
@@ -7,7 +7,7 @@
 
 运行
 1. 解压整个 ZIP。
-2. 双击“牛马打气站.exe”。
+2. 双击“WorkMotivator.exe”。
 3. 如果 Windows SmartScreen 拦截，点击“更多信息”→“仍要运行”。
 4. 首次启动会自动打开设置，填写薪资、上下班时间、餐补和休假规则。
 
@@ -19,7 +19,7 @@
 - 设置：点击右上角“设置”，或右键选择“工作设置”。
 
 配置位置
-%APPDATA%\牛马打气站\config.json
+%APPDATA%\WorkMotivator\config.json
 
 工资配置只保存在本机，不会上传。应用会联网更新节假日数据。
 发布文件未进行 Windows 代码签名，可能出现 SmartScreen 提示。

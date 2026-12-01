@@ -6,7 +6,7 @@ using Avalonia.Media;
 using Avalonia.Threading;
 using System.Globalization;
 
-namespace NiuMaWidget;
+namespace WorkMotivator;
 
 public sealed class MainWindow : Window
 {
@@ -56,7 +56,7 @@ public sealed class MainWindow : Window
     {
         _config = config;
         _holidays = holidays;
-        Title = "牛马打气站";
+        Title = "Work Motivator";
         Width = Math.Max(120, config.PanelWidth);
         Height = Math.Max(90, config.PanelHeight);
         SystemDecorations = SystemDecorations.None;
@@ -77,7 +77,7 @@ public sealed class MainWindow : Window
         };
         Content = _root;
 
-        _brand = CreateText("牛马打气站", 10, FontWeight.SemiBold);
+        _brand = CreateText("Work Motivator", 10, FontWeight.SemiBold);
         _todayLabel = CreateText("今日已到账", config.TodayTextSize, FontWeight.Normal);
         _todayValue = CreateText("¥0.00", config.TodayNumberSize, FontWeight.Bold, true);
         _monthLabel = CreateText("本月已到账", config.MonthTextSize, FontWeight.Medium);

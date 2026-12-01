@@ -1,13 +1,13 @@
-# 牛马打气站 v1.0.0
+# Work Motivator v1.0.0
 
 首个公开版本，同时发布 macOS 通用版和 Windows 64 位便携版。
 
 ## 下载
 
-- `NiuMaWidget-v1.0.0-macOS-Universal.zip`
-- `NiuMaWidget-v1.0.0-Windows-x64.zip`
-- `SalaryWidget-v1.0.0-Source.zip`
-- `NiuMaWidget-Windows-v1.0.0-Source.zip`
+- `WorkMotivator-v1.0.0-macOS-Universal.zip`
+- `WorkMotivator-v1.0.0-Windows-x64.zip`
+- `WorkMotivator-v1.0.0-Source.zip`
+- `WorkMotivator-Windows-v1.0.0-Source.zip`
 - `SHA256SUMS.txt`
 
 源码也可以在仓库的 `macos/` 和 `windows/` 目录中查看。

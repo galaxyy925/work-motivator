@@ -1,4 +1,4 @@
-namespace NiuMaWidget;
+namespace WorkMotivator;
 
 public sealed class HolidayDay
 {

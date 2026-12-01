@@ -1,4 +1,4 @@
-# 牛马打气站 Windows 版
+# Work Motivator Windows 版
 
 Windows 10/11 64 位桌面工资计时小组件，基于 .NET 8 和 Avalonia。与 macOS 版使用同一套工资、餐补、休假和节假日计算规则。
 
@@ -25,8 +25,8 @@ Windows 10/11 64 位桌面工资计时小组件，基于 .NET 8 和 Avalonia。�
 
 ## 运行
 
-1. 解压 `NiuMaWidget-v1.0.0-Windows-x64.zip`。
-2. 双击 `牛马打气站.exe`。
+1. 解压 `WorkMotivator-v1.0.0-Windows-x64.zip`。
+2. 双击 `WorkMotivator.exe`。
 3. 如果 Windows SmartScreen 提示“Windows 已保护你的电脑”，点击“更多信息”→“仍要运行”。
 4. 首次启动会自动打开设置，填写薪资、工时、餐补和休假规则。
 
@@ -46,13 +46,13 @@ Windows 版使用“始终置顶”代替 macOS 桌面层和台前调度行为�
 ## 配置位置
 
 ```text
-%APPDATA%\牛马打气站\config.json
+%APPDATA%\WorkMotivator\config.json
 ```
 
 节假日缓存位于：
 
 ```text
-%APPDATA%\牛马打气站\Holidays\
+%APPDATA%\WorkMotivator\Holidays\
 ```
 
 工资和休假配置只保存在本机。应用不会上传个人配置，但会通过 GitHub Raw 下载中国大陆节假日数据。
@@ -70,19 +70,19 @@ Windows 版使用“始终置顶”代替 macOS 桌面层和台前调度行为�
 
 ```powershell
 dotnet restore
-dotnet run --project NiuMaWidget.csproj
+dotnet run --project WorkMotivator.csproj
 ```
 
 运行 Windows 逻辑测试：
 
 ```powershell
-dotnet run --project Tests/NiuMaWidget.LogicTests.csproj
+dotnet run --project Tests/WorkMotivator.LogicTests.csproj
 ```
 
 发布 win-x64 自包含单文件：
 
 ```powershell
-dotnet publish NiuMaWidget.csproj -c Release -r win-x64 --self-contained true `
+dotnet publish WorkMotivator.csproj -c Release -r win-x64 --self-contained true `
   -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
   -p:DebugType=None -o publish/win-x64
 ```

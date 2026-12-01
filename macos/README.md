@@ -1,4 +1,4 @@
-# 牛马打气站
+# Work Motivator
 
 一个运行在 macOS 桌面上的本地工资计时小组件。使用 Swift 和 AppKit 构建，无第三方运行时依赖，支持 Apple 芯片和 Intel Mac。
 
@@ -29,11 +29,11 @@
 在 Releases 页面下载最新通用安装包：
 
 ```text
-NiuMaWidget-v1.0.0-macOS-Universal.zip
+WorkMotivator-v1.0.0-macOS-Universal.zip
 ```
 
 1. 解压 ZIP。
-2. 将“牛马打气站.app”拖入“应用程序”目录，也可以放在其他可执行位置。
+2. 将“Work Motivator.app”拖入“应用程序”目录，也可以放在其他可执行位置。
 3. 首次运行时，如果 macOS 提示无法验证开发者，请在 Finder 中右键 App，选择“打开”，再次确认。
 4. 在“工作设置”中填写自己的薪资、工时和假期规则。
 
@@ -68,7 +68,7 @@ NiuMaWidget-v1.0.0-macOS-Universal.zip
 薪资、休假和外观配置只保存在：
 
 ```text
-~/Library/Application Support/牛马打气站/config.json
+~/Library/Application Support/WorkMotivator/config.json
 ```
 
 节假日缓存保存在同一应用支持目录下。应用不会上传工资或个人配置，但会通过 GitHub Raw 下载节假日数据。更新失败不影响内置数据使用。
@@ -79,7 +79,7 @@ NiuMaWidget-v1.0.0-macOS-Universal.zip
 
 ```bash
 ./build.sh
-open "牛马打气站.app"
+open "Work Motivator.app"
 ```
 
 `build.sh` 会分别编译 arm64 和 x86_64，再合成 Universal Binary。
@@ -91,7 +91,7 @@ open "牛马打气站.app"
 通过已签名 App 运行逻辑测试（推荐）：
 
 ```bash
-"牛马打气站.app/Contents/MacOS/SalaryWidget" --logic-test
+"Work Motivator.app/Contents/MacOS/WorkMotivator" --logic-test
 ```
 
 也可以构建标准独立测试程序：
@@ -105,7 +105,7 @@ swiftc -parse-as-library SalaryLogic.swift HolidayStore.swift LogicTests.swift L
 原生界面自检：
 
 ```bash
-"牛马打气站.app/Contents/MacOS/SalaryWidget" --self-test
+"Work Motivator.app/Contents/MacOS/WorkMotivator" --self-test
 ```
 
 ## 开源许可

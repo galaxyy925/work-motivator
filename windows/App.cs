@@ -4,7 +4,7 @@ using Avalonia.Styling;
 using Avalonia.Themes.Fluent;
 using Avalonia.Threading;
 
-namespace NiuMaWidget;
+namespace WorkMotivator;
 
 public sealed class App : Application
 {

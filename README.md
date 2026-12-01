@@ -1,4 +1,4 @@
-# 牛马打气站
+# Work Motivator
 
 一个运行在桌面上的工资实时到账小组件，支持 macOS 和 64 位 Windows。
 
@@ -6,13 +6,13 @@
 
 ## 下载
 
-前往 [Releases](https://github.com/galaxyy925/niu-ma-daqizhan/releases/latest) 下载最新版本：
+前往 [Releases](https://github.com/galaxyy925/work-motivator/releases/latest) 下载最新版本：
 
 | 平台 | 文件 | 说明 |
 | --- | --- | --- |
-| macOS 13+ | `NiuMaWidget-v1.0.0-macOS-Universal.zip` | 同时支持 Apple 芯片和 Intel Mac |
-| Windows 10/11 x64 | `NiuMaWidget-v1.0.0-Windows-x64.zip` | 免安装单文件，无需安装 .NET |
-| 源码 | `SalaryWidget-v1.0.0-Source.zip` / `NiuMaWidget-Windows-v1.0.0-Source.zip` | 双平台完整源码 |
+| macOS 13+ | `WorkMotivator-v1.0.0-macOS-Universal.zip` | 同时支持 Apple 芯片和 Intel Mac |
+| Windows 10/11 x64 | `WorkMotivator-v1.0.0-Windows-x64.zip` | 免安装单文件，无需安装 .NET |
+| 源码 | `WorkMotivator-v1.0.0-Source.zip` / `WorkMotivator-Windows-v1.0.0-Source.zip` | 双平台完整源码 |
 | 校验 | `SHA256SUMS.txt` | 所有发布包的 SHA-256 |
 
 安装包未进行 Apple / Microsoft 商业签名：
@@ -54,13 +54,13 @@ macOS 版使用桌面层和台前调度兼容设置。Windows 没有等价的台
 
 macOS：
 
-1. 解压 ZIP，将 App 拖入“应用程序”。
+1. 解压 ZIP，将 `Work Motivator.app` 拖入“应用程序”。
 2. 首次右键 App 选择“打开”。
 3. 点击右上角“设置”填写工资和工时。
 
 Windows：
 
-1. 解压 ZIP，双击 `牛马打气站.exe`。
+1. 解压 ZIP，双击 `WorkMotivator.exe`。
 2. SmartScreen 提示时选择“更多信息”→“仍要运行”。
 3. 点击右上角“设置”填写工资和工时。
 
@@ -71,16 +71,16 @@ Windows：
 macOS：
 
 ```text
-~/Library/Application Support/牛马打气站/config.json
+~/Library/Application Support/WorkMotivator/config.json
 ```
 
 Windows：
 
 ```text
-%APPDATA%\牛马打气站\config.json
+%APPDATA%\WorkMotivator\config.json
 ```
 
-薪资和休假配置不会上传。应用仅联网下载节假日数据，更新失败时继续使用内置数据。
+旧版“牛马打气站”配置会自动迁移到新目录，原文件保留。薪资和休假配置不会上传。应用仅联网下载节假日数据，更新失败时继续使用内置数据。
 
 ## 源码结构
 
@@ -101,14 +101,14 @@ macOS，需要 Xcode Command Line Tools：
 ```bash
 cd macos
 ./build.sh
-open "牛马打气站.app"
+open "Work Motivator.app"
 ```
 
 Windows，需要 .NET 8 SDK：
 
 ```powershell
 cd windows
-dotnet run --project NiuMaWidget.csproj
+dotnet run --project WorkMotivator.csproj
 ```
 
 完整测试和发布命令见 [`macos/README.md`](macos/README.md) 与 [`windows/README.md`](windows/README.md)。

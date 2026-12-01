@@ -5,7 +5,7 @@ using Avalonia.Media;
 using Avalonia.Styling;
 using System.Globalization;
 
-namespace NiuMaWidget;
+namespace WorkMotivator;
 
 public sealed class SettingsWindow : Window
 {

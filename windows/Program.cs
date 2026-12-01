@@ -1,6 +1,6 @@
 using Avalonia;
 
-namespace NiuMaWidget;
+namespace WorkMotivator;
 
 internal static class Program
 {

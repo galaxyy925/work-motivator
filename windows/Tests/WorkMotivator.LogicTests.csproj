@@ -4,7 +4,7 @@
     <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <AssemblyName>NiuMaWidget.LogicTests</AssemblyName>
+    <AssemblyName>WorkMotivator.LogicTests</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../SalaryConfig.cs" Link="SalaryConfig.cs" />

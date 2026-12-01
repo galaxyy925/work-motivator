@@ -1,5 +1,5 @@
 using System.Text.Json;
-using NiuMaWidget;
+using WorkMotivator;
 
 var checks = 0;
 

@@ -1,4 +1,4 @@
-5629e0e69224bfc8c53494135ab50acadce3db9bf5a4f53aac9f82b62db13b9f  NiuMaWidget-v1.0.0-macOS-Universal.zip
-988c9a8e008002bad51ee94212c5ee6abc337cfc12fee58226f726a79b55379a  SalaryWidget-v1.0.0-Source.zip
-f4442c5085a97ba2d68f8847c08876daa90bdef154f4faae981499fa0782b4d3  NiuMaWidget-v1.0.0-Windows-x64.zip
-4db486d26331f762ae26517edd1609a318c0ff912807b099911f6a2b96af9141  NiuMaWidget-Windows-v1.0.0-Source.zip
+e263415ca17931e576e0fff40f9e1e6a670c62c4350212a767bb9cba403f0faa  WorkMotivator-v1.0.0-macOS-Universal.zip
+d47118e3beab8302f373ded520c3bb4adc7841af359a957c578e2a710a04c822  WorkMotivator-v1.0.0-Windows-x64.zip
+c4feee0f2fb88ab990357b458c519bad1573878fca1a98d79f7539e1c6562d2e  WorkMotivator-v1.0.0-Source.zip
+81020a525e684d0aea92ec37a4cbd84efecae49be7a6f2ed836023802386d8ef  WorkMotivator-Windows-v1.0.0-Source.zip

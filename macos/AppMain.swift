@@ -282,15 +282,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     private var applicationSupportDirectory: URL {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
-        return base.appendingPathComponent("牛马打气站", isDirectory: true)
+        return base.appendingPathComponent("WorkMotivator", isDirectory: true)
     }
 
     private var configURL: URL {
         applicationSupportDirectory.appendingPathComponent("config.json")
     }
 
-    private var legacyConfigURL: URL {
-        Bundle.main.bundleURL.deletingLastPathComponent().appendingPathComponent("config.json")
+    private var legacyConfigURLs: [URL] {
+        let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
+        return [
+            base.appendingPathComponent("牛马打气站", isDirectory: true).appendingPathComponent("config.json"),
+            Bundle.main.bundleURL.deletingLastPathComponent().appendingPathComponent("config.json"),
+        ]
     }
 
     private func loadConfiguration() -> SalaryConfig {
@@ -298,11 +302,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         if FileManager.default.fileExists(atPath: configURL.path) {
             return SalaryConfig.load(from: configURL)
         }
-        let config = SalaryConfig.load(from: legacyConfigURL)
-        if FileManager.default.fileExists(atPath: legacyConfigURL.path) {
+        for legacyURL in legacyConfigURLs where FileManager.default.fileExists(atPath: legacyURL.path) {
+            let config = SalaryConfig.load(from: legacyURL)
             try? config.save(to: configURL)
+            return config
         }
-        return config
+        return SalaryConfig()
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -506,7 +511,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             backing: .buffered,
             defer: false
         )
-        panel.title = "牛马打气站"
+        panel.title = "Work Motivator"
         panel.appearance = NSAppearance(named: .darkAqua)
         panel.alphaValue = 1.0
         panel.isOpaque = false
@@ -535,7 +540,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         widgetView.resizingAllowed = { [weak self] in self?.config.locked == false }
         panel.contentView = widgetView
 
-        brandLabel = makeLabel("牛马打气站", frame: NSRect(x: 11, y: 108, width: 120, height: 16), size: 10, color: .white, bold: true)
+        brandLabel = makeLabel("Work Motivator", frame: NSRect(x: 11, y: 108, width: 120, height: 16), size: 10, color: .white, bold: true)
         brandLabel.autoresizingMask = [.minYMargin]
         widgetView.addSubview(brandLabel)
         settingsButton = makeWidgetButton("设置", frame: NSRect(x: 137, y: 108, width: 30, height: 17), action: #selector(openSettings))

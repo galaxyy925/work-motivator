@@ -87,7 +87,7 @@ enum HolidayStore {
 
     private static func cacheURL(year: Int) -> URL {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
-        return base.appendingPathComponent("牛马打气站", isDirectory: true)
+        return base.appendingPathComponent("WorkMotivator", isDirectory: true)
             .appendingPathComponent("Holidays", isDirectory: true)
             .appendingPathComponent("\(year).json")
     }

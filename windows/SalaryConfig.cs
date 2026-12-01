@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace NiuMaWidget;
+namespace WorkMotivator;
 
 public sealed class SalaryConfig
 {
@@ -39,14 +39,22 @@ public sealed class SalaryConfig
     [JsonPropertyName("panel_height")] public double PanelHeight { get; set; } = 132;
 
     [JsonIgnore] public static string DataDirectory =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "牛马打气站");
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "WorkMotivator");
 
     [JsonIgnore] public static string ConfigPath => Path.Combine(DataDirectory, "config.json");
+
+    private static string LegacyConfigPath =>
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "牛马打气站", "config.json");
 
     public static SalaryConfig Load()
     {
         try
         {
+            if (!File.Exists(ConfigPath) && File.Exists(LegacyConfigPath))
+            {
+                Directory.CreateDirectory(DataDirectory);
+                File.Copy(LegacyConfigPath, ConfigPath, true);
+            }
             if (!File.Exists(ConfigPath)) return new SalaryConfig();
             var config = JsonSerializer.Deserialize<SalaryConfig>(File.ReadAllText(ConfigPath));
             if (config is null) return new SalaryConfig();

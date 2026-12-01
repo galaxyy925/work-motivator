@@ -6,10 +6,10 @@ if [ -x "../.dotnet/dotnet" ]; then
     DOTNET="../.dotnet/dotnet"
 fi
 
-"$DOTNET" restore NiuMaWidget.csproj
-"$DOTNET" run --project Tests/NiuMaWidget.LogicTests.csproj -c Release
+"$DOTNET" restore WorkMotivator.csproj
+"$DOTNET" run --project Tests/WorkMotivator.LogicTests.csproj -c Release
 rm -rf publish/win-x64
-"$DOTNET" publish NiuMaWidget.csproj -c Release -r win-x64 --self-contained true \
+"$DOTNET" publish WorkMotivator.csproj -c Release -r win-x64 --self-contained true \
     -p:PublishSingleFile=true \
     -p:IncludeNativeLibrariesForSelfExtract=true \
     -p:DebugType=None \
