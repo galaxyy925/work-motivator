@@ -55,8 +55,9 @@ public sealed class SettingsWindow : Window
         ShowInTaskbar = false;
         Topmost = true;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
-        RequestedThemeVariant = ThemeVariant.Light;
-        Background = Brushes.White;
+        RequestedThemeVariant = ThemeVariant.Default;
+        var isDark = (Application.Current?.ActualThemeVariant ?? ThemeVariant.Light) == ThemeVariant.Dark;
+        Background = new SolidColorBrush(isDark ? Color.Parse("#202020") : Colors.White);
 
         var tabs = new TabControl();
         tabs.Items.Add(CreateSalaryTab());
@@ -167,7 +168,7 @@ public sealed class SettingsWindow : Window
         _locked = new CheckBox { Content = "锁定在桌面（始终置顶，禁止缩放和退出）", IsChecked = _original.Locked };
         stack.Children.Add(_locked);
         _backgroundColor = ColorInput(_original.BackgroundHex);
-        _backgroundOpacity = MakeSlider(0.15, 1, _original.BackgroundOpacity);
+        _backgroundOpacity = MakeSlider(0.85, 1, _original.BackgroundOpacity);
         stack.Children.Add(Row("背景颜色", ColorWithOpacity(_backgroundColor, _backgroundOpacity)));
         _textColor = ColorInput(_original.TextHex);
         _textOpacity = MakeSlider(0.2, 1, _original.TextOpacity);

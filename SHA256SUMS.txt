@@ -1,4 +1,4 @@
-8902ab0de73e45ff181618280a042b41489919be6c09e92ba32587d82d4153f7  WorkMotivator-v1.0.1-macOS-Universal.zip
-2bbd25ee1cad8d60aa97d514701cde6b347fec75f206d8ecd57462525021ccfd  WorkMotivator-v1.0.1-Windows-x64.zip
-5ff51be1f843f8a0c84aa97535534490bd6c176b954b5535fbd6439350aa600e  WorkMotivator-v1.0.1-Source.zip
-94d17ded7263c590fe74dc9f2a869f13127002d8009706475d3d9a0166df51e8  WorkMotivator-Windows-v1.0.1-Source.zip
+be33150bd69049b4cb4c3ef55adb33d0b6c73d504e3ede496498184c2381034a  WorkMotivator-v1.0.2-macOS-Universal.zip
+3c4e5452e2271b28f8e3674009e086031063ddcdc98262437e1095ad7cf934b0  WorkMotivator-v1.0.2-Windows-x64.zip
+006f9ba1378163a1699ff49e179440b71de6d1699bd2847c1c6717a705365bbb  WorkMotivator-v1.0.2-Source.zip
+b8558ccb40ecc6ea80ceeda7a7dbb44d95d87c4bc8387b39c8f6dbc2552d540e  WorkMotivator-Windows-v1.0.2-Source.zip

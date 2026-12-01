@@ -31,7 +31,7 @@
 在 Releases 页面下载最新通用安装包：
 
 ```text
-WorkMotivator-v1.0.1-macOS-Universal.zip
+WorkMotivator-v1.0.2-macOS-Universal.zip
 ```
 
 1. 解压 ZIP。

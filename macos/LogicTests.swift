@@ -7,24 +7,32 @@ enum LogicTests {
         SalaryEngine.calendar.date(from: DateComponents(year: year, month: month, day: day, hour: hour, minute: minute))!
     }
 
+    static func fail(_ message: String) -> Never {
+        FileHandle.standardError.write("测试失败：\(message)\n".data(using: .utf8)!)
+        exit(1)
+    }
+
     static func expect(_ actual: Double, _ expected: Double, _ name: String, tolerance: Double = 0.000001) {
         checks += 1
         guard abs(actual - expected) <= tolerance else {
-            fatalError("\(name): 实际 \(actual)，预期 \(expected)")
+            fail("\(name)：实际 \(actual)，预期 \(expected)")
         }
     }
 
     static func runAll() {
+        FileHandle.standardError.write("开始执行 macOS 逻辑测试\n".data(using: .utf8)!)
         var monthly = SalaryConfig()
         monthly.salary = 22000
         monthly.configured = true
         monthly.mealEnabled = false
 
         let aprilDays = SalaryEngine.workdaysInMonth(monthly, containing: makeDate(2026, 4, 1, 12))
+        FileHandle.standardError.write("基础工作日完成\n".data(using: .utf8)!)
         checks += 1
-        precondition(aprilDays == 22, "2026 年 4 月应有 22 个工作日")
+        if aprilDays != 22 { fail("2026 年 4 月应有 22 个工作日") }
 
         var result = SalaryEngine.calculate(monthly, now: makeDate(2026, 4, 1, 12))
+        FileHandle.standardError.write("首日计算完成\n".data(using: .utf8)!)
         expect(result.today, 1000.0 / 3, "首日中午今日工资")
         expect(result.month, 1000.0 / 3, "首日中午本月工资")
         expect(result.todayProgress, 1.0 / 3, "今日工时进度")
@@ -99,13 +107,13 @@ enum LogicTests {
 
         let bundled = HolidayStore.bundled()
         checks += 1
-        precondition(bundled.dayStatus(for: makeDate(2026, 5, 1, 12))?.isOffDay == true, "内置2026劳动节")
+        if bundled.dayStatus(for: makeDate(2026, 5, 1, 12))?.isOffDay != true { fail("内置2026劳动节") }
         checks += 1
-        precondition(bundled.dayStatus(for: makeDate(2026, 5, 9, 12))?.isOffDay == false, "内置2026调休工作日")
+        if bundled.dayStatus(for: makeDate(2026, 5, 9, 12))?.isOffDay != false { fail("内置2026调休工作日") }
 
         var appearance = SalaryConfig()
         appearance.backgroundHex = "#234567"
-        appearance.backgroundOpacity = 0.65
+        appearance.backgroundOpacity = 0.90
         appearance.textHex = "#F8F8F8"
         appearance.textOpacity = 0.85
         appearance.numberHex = "#FF8800"
@@ -116,7 +124,7 @@ enum LogicTests {
         let testConfigURL = FileManager.default.temporaryDirectory.appendingPathComponent("salary-widget-tests.json")
         try! appearance.save(to: testConfigURL)
         checks += 1
-        precondition(SalaryConfig.load(from: testConfigURL) == appearance, "外观配置保存后应完整读取")
+        if SalaryConfig.load(from: testConfigURL) != appearance { fail("外观配置保存后应完整读取") }
         try? FileManager.default.removeItem(at: testConfigURL)
 
         print("原生工资计算与配置测试通过：\(checks) 项检查")

@@ -16,7 +16,7 @@ public sealed class SalaryConfig
     [JsonPropertyName("configured")] public bool Configured { get; set; }
     [JsonPropertyName("locked")] public bool Locked { get; set; } = true;
     [JsonPropertyName("background_color")] public string BackgroundHex { get; set; } = "#101010";
-    [JsonPropertyName("background_opacity")] public double BackgroundOpacity { get; set; } = 0.80;
+    [JsonPropertyName("background_opacity")] public double BackgroundOpacity { get; set; } = 0.90;
     [JsonPropertyName("text_color")] public string TextHex { get; set; } = "#FFFFFF";
     [JsonPropertyName("text_opacity")] public double TextOpacity { get; set; } = 1.0;
     [JsonPropertyName("number_color")] public string NumberHex { get; set; } = "#FF9429";
@@ -36,7 +36,7 @@ public sealed class SalaryConfig
     [JsonPropertyName("status_text")] public string StatusText { get; set; } = "今天也在认真积累";
     [JsonPropertyName("status_text_color")] public string StatusTextHex { get; set; } = "#FFFFFF";
     [JsonPropertyName("panel_width")] public double PanelWidth { get; set; } = 200;
-    [JsonPropertyName("panel_height")] public double PanelHeight { get; set; } = 160;
+    [JsonPropertyName("panel_height")] public double PanelHeight { get; set; } = 180;
 
     [JsonIgnore] public static string DataDirectory =>
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "WorkMotivator");
@@ -58,6 +58,9 @@ public sealed class SalaryConfig
             if (!File.Exists(ConfigPath)) return new SalaryConfig();
             var config = JsonSerializer.Deserialize<SalaryConfig>(File.ReadAllText(ConfigPath));
             if (config is null) return new SalaryConfig();
+            config.BackgroundOpacity = Math.Max(0.85, config.BackgroundOpacity);
+            config.PanelWidth = Math.Max(120, config.PanelWidth);
+            config.PanelHeight = Math.Max(120, config.PanelHeight);
             config.Validate();
             return config;
         }
@@ -84,7 +87,7 @@ public sealed class SalaryConfig
             throw new ArgumentException("时间请使用 HH:MM，且下班时间要晚于上班时间");
         if (Workdays.Count == 0 || Workdays.Distinct().Count() != Workdays.Count || Workdays.Any(day => day is < 0 or > 6))
             throw new ArgumentException("请至少选择一个有效的工作日");
-        if (BackgroundOpacity is < 0.15 or > 1 || TextOpacity is < 0.2 or > 1)
+        if (BackgroundOpacity is < 0.85 or > 1 || TextOpacity is < 0.2 or > 1)
             throw new ArgumentException("透明度超出可用范围");
         if (MealAllowance < 0 || !SalaryEngine.TryMinutes(MealTime, out _))
             throw new ArgumentException("餐补金额或到账时间不正确");
@@ -94,7 +97,7 @@ public sealed class SalaryConfig
             TodayNumberSize is < 12 or > 30 || MonthNumberSize is < 12 or > 30)
             throw new ArgumentException("字体大小超出可用范围");
         if (StatusText.Length > 40) throw new ArgumentException("下方文案最多填写 40 个字符");
-        if (PanelWidth is < 80 or > 500 || PanelHeight is < 90 or > 360)
+        if (PanelWidth is < 40 or > 500 || PanelHeight is < 40 or > 360)
             throw new ArgumentException("面板尺寸超出可用范围");
     }
 

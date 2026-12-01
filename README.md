@@ -10,9 +10,9 @@
 
 | 平台 | 文件 | 说明 |
 | --- | --- | --- |
-| macOS 13+ | `WorkMotivator-v1.0.1-macOS-Universal.zip` | 同时支持 Apple 芯片和 Intel Mac |
-| Windows 10/11 x64 | `WorkMotivator-v1.0.1-Windows-x64.zip` | 免安装单文件，无需安装 .NET |
-| 源码 | `WorkMotivator-v1.0.1-Source.zip` / `WorkMotivator-Windows-v1.0.1-Source.zip` | 双平台完整源码 |
+| macOS 13+ | `WorkMotivator-v1.0.2-macOS-Universal.zip` | 同时支持 Apple 芯片和 Intel Mac |
+| Windows 10/11 x64 | `WorkMotivator-v1.0.2-Windows-x64.zip` | 免安装单文件，无需安装 .NET |
+| 源码 | `WorkMotivator-v1.0.2-Source.zip` / `WorkMotivator-Windows-v1.0.2-Source.zip` | 双平台完整源码 |
 | 校验 | `SHA256SUMS.txt` | 所有发布包的 SHA-256 |
 
 安装包未进行 Apple / Microsoft 商业签名：

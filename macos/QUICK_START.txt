@@ -1,4 +1,4 @@
-Work Motivator v1.0.1
+Work Motivator v1.0.2
 =================
 
 安装

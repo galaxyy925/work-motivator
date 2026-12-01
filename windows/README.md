@@ -27,7 +27,7 @@ Windows 10/11 64 位桌面工资计时小组件，基于 .NET 8 和 Avalonia。�
 
 ## 运行
 
-1. 解压 `WorkMotivator-v1.0.1-Windows-x64.zip`。
+1. 解压 `WorkMotivator-v1.0.2-Windows-x64.zip`。
 2. 双击 `WorkMotivator.exe`。
 3. 如果 Windows SmartScreen 提示“Windows 已保护你的电脑”，点击“更多信息”→“仍要运行”。
 4. 首次启动会自动打开设置，填写薪资、工时、餐补和休假规则。

@@ -1,21 +1,24 @@
-# Work Motivator v1.0.1
+# Work Motivator v1.0.2
 
-维护版本，优化极窄窗口下的标题栏布局，并更新双平台安装包。
+同步版本，将 macOS 最新布局、字号保护、透明度和设置页规则完整移植到 Windows，并更新双平台安装包。
 
-## v1.0.1 更新
+## v1.0.2 更新
 
-- 当窗口宽度不足以并排显示品牌名、设置按钮和锁定按钮时，两个按钮自动移到品牌名下方。
-- 最小可缩放宽度改为品牌名宽度加左右边距，不再使用固定最小宽度。
-- 标题栏换行后自动增加内容所需的最小高度，避免金额区域与按钮重叠。
-- 最小尺寸增加文字行距和上下安全间距，并新增“最小尺寸无重叠”自动检查。
-- macOS 和 Windows 同步更新。
+- Windows 同步四套响应式布局：左右并排时今日和本月分别居中于左右半区，上下两行时分别居中于上下半区。
+- Windows 同步文字与数字并排时的水平居中、数字下方布局和上下半区垂直居中。
+- 金额增加右侧安全留白，避免大字号或金额位数增加时右侧被裁切。
+- Windows 最小尺寸改为按当前宽高动态计算，并连续限制拖动缩放，不再等到松开鼠标才回弹。
+- Windows 背景透明度默认 90%，最低 85%；旧配置会自动提升到安全透明度。
+- Windows 设置窗口跟随系统浅色/深色主题，输入框和按钮文字保持可读。
+- macOS 和 Windows 的标题栏换行、最小行距和窄宽度布局保持一致。
+- 更新双平台安装包和源码包。
 
 ## 下载
 
-- `WorkMotivator-v1.0.1-macOS-Universal.zip`
-- `WorkMotivator-v1.0.1-Windows-x64.zip`
-- `WorkMotivator-v1.0.1-Source.zip`
-- `WorkMotivator-Windows-v1.0.1-Source.zip`
+- `WorkMotivator-v1.0.2-macOS-Universal.zip`
+- `WorkMotivator-v1.0.2-Windows-x64.zip`
+- `WorkMotivator-v1.0.2-Source.zip`
+- `WorkMotivator-Windows-v1.0.2-Source.zip`
 - `SHA256SUMS.txt`
 
 ## 功能
@@ -42,7 +45,7 @@ macOS 版利用桌面层和台前调度兼容设置；Windows 版使用始终置
 
 - macOS 工资/配置逻辑 30 项检查通过。
 - Windows 工资/配置逻辑 26 项检查通过。
-- macOS 界面、布局和窄标题换行自检通过。
+- macOS 界面、布局、透明度覆盖和窄标题换行自检通过。
 - Windows 主窗口、设置窗口及窄标题换行测试通过。
 - 双平台发布包已检查架构、完整性和个人配置排除情况。
 

@@ -12,7 +12,7 @@ struct SalaryConfig: Codable, Equatable {
     var configured: Bool = false
     var locked: Bool = true
     var backgroundHex: String = "#101010"
-    var backgroundOpacity: Double = 0.80
+    var backgroundOpacity: Double = 0.90
     var textHex: String = "#FFFFFF"
     var textOpacity: Double = 1.0
     var numberHex: String = "#FF9429"
@@ -32,7 +32,7 @@ struct SalaryConfig: Codable, Equatable {
     var statusText: String = "今天也在认真积累"
     var statusTextHex: String = "#FFFFFF"
     var panelWidth: Double = 200
-    var panelHeight: Double = 160
+    var panelHeight: Double = 180
 
     init() {}
 
@@ -84,7 +84,7 @@ struct SalaryConfig: Codable, Equatable {
         configured = try values.decodeIfPresent(Bool.self, forKey: .configured) ?? false
         locked = try values.decodeIfPresent(Bool.self, forKey: .locked) ?? true
         backgroundHex = try values.decodeIfPresent(String.self, forKey: .backgroundHex) ?? "#101010"
-        backgroundOpacity = try values.decodeIfPresent(Double.self, forKey: .backgroundOpacity) ?? 0.80
+        backgroundOpacity = try values.decodeIfPresent(Double.self, forKey: .backgroundOpacity) ?? 0.90
         textHex = try values.decodeIfPresent(String.self, forKey: .textHex) ?? "#FFFFFF"
         textOpacity = try values.decodeIfPresent(Double.self, forKey: .textOpacity) ?? 1.0
         numberHex = try values.decodeIfPresent(String.self, forKey: .numberHex) ?? "#FF9429"
@@ -104,16 +104,21 @@ struct SalaryConfig: Codable, Equatable {
         statusText = try values.decodeIfPresent(String.self, forKey: .statusText) ?? "今天也在认真积累"
         statusTextHex = try values.decodeIfPresent(String.self, forKey: .statusTextHex) ?? textHex
         panelWidth = try values.decodeIfPresent(Double.self, forKey: .panelWidth) ?? 200
-        panelHeight = try values.decodeIfPresent(Double.self, forKey: .panelHeight) ?? 160
+        panelHeight = try values.decodeIfPresent(Double.self, forKey: .panelHeight) ?? 180
     }
 
     static func load(from url: URL) -> SalaryConfig {
-        guard let data = try? Data(contentsOf: url),
-              let config = try? JSONDecoder().decode(SalaryConfig.self, from: data),
-              (try? config.validate()) != nil else {
+        do {
+            let data = try Data(contentsOf: url)
+            var config = try JSONDecoder().decode(SalaryConfig.self, from: data)
+            config.backgroundOpacity = max(0.85, config.backgroundOpacity)
+            config.panelWidth = max(120, config.panelWidth)
+            config.panelHeight = max(120, config.panelHeight)
+            try config.validate()
+            return config
+        } catch {
             return SalaryConfig()
         }
-        return config
     }
 
     func save(to url: URL) throws {
@@ -138,8 +143,8 @@ struct SalaryConfig: Codable, Equatable {
               workdays.allSatisfy({ (0...6).contains($0) }) else {
             throw SalaryError.invalid("请至少选择一个有效且不重复的工作日")
         }
-        guard (0.15...1).contains(backgroundOpacity), (0.2...1).contains(textOpacity) else {
-            throw SalaryError.invalid("背景透明度需为 15%–100%，文字透明度需为 20%–100%")
+        guard (0.85...1).contains(backgroundOpacity), (0.2...1).contains(textOpacity) else {
+            throw SalaryError.invalid("背景透明度需为 85%–100%，文字透明度需为 20%–100%")
         }
         guard mealAllowance >= 0, mealAllowance.isFinite, SalaryEngine.minutes(from: mealTime) != nil else {
             throw SalaryError.invalid("餐补金额或到账时间不正确")
@@ -154,7 +159,7 @@ struct SalaryConfig: Codable, Equatable {
         guard statusText.count <= 40 else {
             throw SalaryError.invalid("下方文案最多填写 40 个字符")
         }
-        guard (80...500).contains(panelWidth), (90...360).contains(panelHeight) else {
+        guard (40...500).contains(panelWidth), (40...360).contains(panelHeight) else {
             throw SalaryError.invalid("面板尺寸超出可用范围")
         }
     }

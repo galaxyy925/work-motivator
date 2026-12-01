@@ -78,7 +78,7 @@ Check(bundled.Status(MakeDate(2026, 5, 9, 12))?.IsOffDay == false, "内置调休
 
 var appearance = new SalaryConfig
 {
-    BackgroundHex = "#234567", BackgroundOpacity = 0.65, TextHex = "#F8F8F8", TextOpacity = 0.85,
+    BackgroundHex = "#234567", BackgroundOpacity = 0.90, TextHex = "#F8F8F8", TextOpacity = 0.85,
     NumberHex = "#FF8800", StatusText = "自定义测试文案", StatusTextHex = "#ABCDEF",
     PanelWidth = 260, PanelHeight = 160
 };

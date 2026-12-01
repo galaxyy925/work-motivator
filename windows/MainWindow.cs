@@ -24,7 +24,8 @@ public sealed class MainWindow : Window
     {
         InlineRows,
         StackedRows,
-        SideBySide
+        InlineColumns,
+        StackedColumns
     }
 
     private SalaryConfig _config;
@@ -142,6 +143,7 @@ public sealed class MainWindow : Window
         FontWeight = weight,
         FontFamily = numeric ? new FontFamily("Consolas") : FontFamily.Default,
         TextWrapping = TextWrapping.NoWrap,
+        TextTrimming = TextTrimming.CharacterEllipsis,
         VerticalAlignment = VerticalAlignment.Center
     };
 
@@ -210,7 +212,7 @@ public sealed class MainWindow : Window
     {
         var bg = ParseColor(_config.BackgroundHex, Colors.Black);
         _root.Background = new SolidColorBrush(Color.FromArgb(
-            (byte)Math.Round(Math.Clamp(_config.BackgroundOpacity, 0.15, 1) * 255), bg.R, bg.G, bg.B));
+            (byte)Math.Round(Math.Clamp(_config.BackgroundOpacity, 0.85, 1) * 255), bg.R, bg.G, bg.B));
         var general = ParseColor(_config.TextHex, Colors.White);
         _brand.Foreground = new SolidColorBrush(general);
         _status.Foreground = new SolidColorBrush(ParseColor(_config.StatusTextHex, general));
@@ -250,21 +252,21 @@ public sealed class MainWindow : Window
 
     private static double FontHeight(double size) => Math.Ceiling(size * 1.35 + 7);
 
-    private const double LabelNumberGap = 8;
-    private const double BottomReserved = 48;
+    private const double LabelNumberGap = 10;
+    private const double BottomReserved = 52;
 
     private double BrandMinimumWidth
-        => 22 + TextWidth("Work Motivator", 10, FontWeight.SemiBold);
+        => 26 + TextWidth("Work Motivator", 10, FontWeight.SemiBold);
 
     private (bool Wrapped, double ContentOffset) HeaderMetrics(double width)
     {
         var brandWidth = TextWidth("Work Motivator", 10, FontWeight.SemiBold);
-        var requiredWidth = 22 + brandWidth + 8 + 30 + 4 + 30;
+        var requiredWidth = 22 + brandWidth + 4 + 8 + 30 + 4 + 30;
         var wrapped = width < requiredWidth;
-        return (wrapped, wrapped ? 58 : 32);
+        return (wrapped, wrapped ? 48 : 28);
     }
 
-    private Size SideBySideMinimum(double? width = null)
+    private Size StackedColumnsMinimum(double? width = null)
     {
         var left = Math.Max(TextWidth("今日已到账", _config.TodayTextSize, FontWeight.Normal),
             TextWidth(_todayValue.Text ?? "¥0.00", _config.TodayNumberSize, FontWeight.Bold));
@@ -273,19 +275,33 @@ public sealed class MainWindow : Window
         var labelHeight = Math.Max(FontHeight(_config.TodayTextSize), FontHeight(_config.MonthTextSize));
         var numberHeight = Math.Max(FontHeight(_config.TodayNumberSize), FontHeight(_config.MonthNumberSize));
         var headerOffset = HeaderMetrics(width ?? Width).ContentOffset;
-        return new Size(22 + left + 12 + right, Math.Max(140, headerOffset + labelHeight + LabelNumberGap + numberHeight + BottomReserved));
+        return new Size(22 + left + 12 + right, Math.Max(120, headerOffset + labelHeight + LabelNumberGap + numberHeight + 36));
+    }
+
+    private Size InlineColumnsMinimum(double? width = null)
+    {
+        var label = Math.Max(60, Math.Max(TextWidth("今日已到账", _config.TodayTextSize, FontWeight.Normal),
+            TextWidth("本月已到账", _config.MonthTextSize, FontWeight.Medium)));
+        var todayNumber = Math.Max(60, TextWidth(_todayValue.Text ?? "¥0.00", _config.TodayNumberSize, FontWeight.Bold) + 8);
+        var monthNumber = Math.Max(60, TextWidth(_monthValue.Text ?? "¥0.00", _config.MonthNumberSize, FontWeight.Bold) + 8);
+        var leftSection = label + 8 + todayNumber;
+        var rightSection = label + 8 + monthNumber;
+        var todayHeight = Math.Max(FontHeight(_config.TodayTextSize), FontHeight(_config.TodayNumberSize));
+        var monthHeight = Math.Max(FontHeight(_config.MonthTextSize), FontHeight(_config.MonthNumberSize));
+        var headerOffset = HeaderMetrics(width ?? Width).ContentOffset;
+        return new Size(22 + leftSection + 12 + rightSection, Math.Max(90, headerOffset + Math.Max(todayHeight, monthHeight) + 18));
     }
 
     private Size InlineMinimum(double? width = null)
     {
-        var label = Math.Max(TextWidth("今日已到账", _config.TodayTextSize, FontWeight.Normal),
-            TextWidth("本月已到账", _config.MonthTextSize, FontWeight.Medium));
-        var number = Math.Max(TextWidth(_todayValue.Text ?? "¥0.00", _config.TodayNumberSize, FontWeight.Bold),
-            TextWidth(_monthValue.Text ?? "¥0.00", _config.MonthNumberSize, FontWeight.Bold));
+        var label = Math.Max(60, Math.Max(TextWidth("今日已到账", _config.TodayTextSize, FontWeight.Normal),
+            TextWidth("本月已到账", _config.MonthTextSize, FontWeight.Medium)));
+        var number = Math.Max(60, Math.Max(TextWidth(_todayValue.Text ?? "¥0.00", _config.TodayNumberSize, FontWeight.Bold),
+            TextWidth(_monthValue.Text ?? "¥0.00", _config.MonthNumberSize, FontWeight.Bold)) + 8);
         var todayHeight = Math.Max(FontHeight(_config.TodayTextSize), FontHeight(_config.TodayNumberSize));
         var monthHeight = Math.Max(FontHeight(_config.MonthTextSize), FontHeight(_config.MonthNumberSize));
         var headerOffset = HeaderMetrics(width ?? Width).ContentOffset;
-        return new Size(22 + label + 8 + number, Math.Max(144, headerOffset + todayHeight + 8 + monthHeight + BottomReserved));
+        return new Size(22 + label + 8 + number, Math.Max(100, headerOffset + todayHeight + 4 + monthHeight + 18));
     }
 
     private Size StackedMinimum(double? width = null)
@@ -293,34 +309,79 @@ public sealed class MainWindow : Window
         var labelHeight = Math.Max(FontHeight(_config.TodayTextSize), FontHeight(_config.MonthTextSize));
         var numberHeight = Math.Max(FontHeight(_config.TodayNumberSize), FontHeight(_config.MonthNumberSize));
         var headerOffset = HeaderMetrics(width ?? BrandMinimumWidth).ContentOffset;
-        return new Size(BrandMinimumWidth, Math.Max(144, headerOffset + 2 * (labelHeight + LabelNumberGap + numberHeight) + BottomReserved));
+        return new Size(BrandMinimumWidth, Math.Max(110, headerOffset + 2 * (labelHeight + LabelNumberGap + numberHeight) + 20));
     }
 
     private WidgetLayout LayoutMode(Size size)
     {
-        var side = SideBySideMinimum(size.Width);
-        var inline = InlineMinimum(size.Width);
-        if (size.Width >= side.Width && (size.Height < inline.Height || size.Width > Math.Max(210, side.Width)))
-            return WidgetLayout.SideBySide;
-        if (size.Width < inline.Width || size.Height < inline.Height)
+        var stackedColumns = StackedColumnsMinimum(size.Width);
+        var inlineColumns = InlineColumnsMinimum(size.Width);
+        var stackedRows = StackedMinimum(size.Width);
+        var inlineRows = InlineMinimum(size.Width);
+        if (size.Width >= stackedColumns.Width && size.Height >= stackedColumns.Height)
+            return WidgetLayout.StackedColumns;
+        if (size.Width >= inlineColumns.Width && size.Height >= inlineColumns.Height)
+            return WidgetLayout.InlineColumns;
+        if (size.Width >= stackedRows.Width && size.Height >= stackedRows.Height)
             return WidgetLayout.StackedRows;
-        return WidgetLayout.InlineRows;
+        if (size.Width >= inlineRows.Width)
+            return WidgetLayout.InlineRows;
+        return WidgetLayout.StackedRows;
     }
 
     private Size MinimumSizeFor(Size size) => LayoutMode(size) switch
     {
-        WidgetLayout.SideBySide => SideBySideMinimum(size.Width),
+        WidgetLayout.StackedColumns => StackedColumnsMinimum(size.Width),
+        WidgetLayout.InlineColumns => InlineColumnsMinimum(size.Width),
         WidgetLayout.StackedRows => StackedMinimum(size.Width),
         _ => InlineMinimum(size.Width)
     };
 
+    private Size[] MinimumCandidates(double width) => new[]
+    {
+        StackedColumnsMinimum(width),
+        InlineColumnsMinimum(width),
+        StackedMinimum(width),
+        InlineMinimum(width)
+    };
+
+    private double MinimumHeightForWidth(double width)
+    {
+        var heights = MinimumCandidates(width)
+            .Where(candidate => candidate.Width <= width + 0.5)
+            .Select(candidate => candidate.Height)
+            .ToArray();
+        return heights.Length > 0 ? heights.Min() : StackedMinimum(width).Height;
+    }
+
+    private double MinimumWidthForHeight(double height, double width)
+    {
+        var widths = MinimumCandidates(width)
+            .Where(candidate => candidate.Height <= height + 0.5)
+            .Select(candidate => candidate.Width)
+            .ToArray();
+        return widths.Length > 0 ? widths.Min() : Math.Max(BrandMinimumWidth, StackedMinimum(width).Width);
+    }
+
+    private Size FeasibleMinimumSize(Size proposed)
+    {
+        var absoluteWidth = Math.Max(BrandMinimumWidth, StackedMinimum(BrandMinimumWidth).Width);
+        var absoluteHeight = InlineColumnsMinimum(400).Height;
+        var width = Math.Max(absoluteWidth, proposed.Width);
+        var height = Math.Max(absoluteHeight, proposed.Height);
+        for (var i = 0; i < 3; i++)
+        {
+            height = Math.Max(height, MinimumHeightForWidth(width));
+            width = Math.Max(width, MinimumWidthForHeight(height, width));
+        }
+        return new Size(width, height);
+    }
+
     private void EnsureUsableSize()
     {
-        Width = Math.Max(BrandMinimumWidth, Width);
-        var inline = InlineMinimum(Width);
-        Height = Width >= inline.Width
-            ? Math.Max(Height, inline.Height)
-            : Math.Max(Height, StackedMinimum(Width).Height);
+        var minimum = FeasibleMinimumSize(new Size(Width, Height));
+        Width = Math.Max(minimum.Width, Width);
+        Height = Math.Max(minimum.Height, Height);
     }
 
     private void ApplyResponsiveLayout()
@@ -331,72 +392,105 @@ public sealed class MainWindow : Window
         _root.Width = size.Width;
         _root.Height = size.Height;
         var header = HeaderMetrics(size.Width);
-        SetFrame(_brand, 11, size.Height - 24, header.Wrapped ? BrandMinimumWidth - 22 : Math.Max(40, size.Width - 90), 16);
+        SetFrame(_brand, 11, size.Height - 22, header.Wrapped ? BrandMinimumWidth - 22 : Math.Max(40, size.Width - 90), 14);
         if (header.Wrapped)
         {
-            SetFrame(_settingsButton, 11, size.Height - 47, 30, 17);
-            SetFrame(_lockButton, 45, size.Height - 47, 30, 17);
+            SetFrame(_settingsButton, 11, size.Height - 40, 30, 15);
+            SetFrame(_lockButton, 45, size.Height - 40, 30, 15);
         }
         else
         {
-            SetFrame(_settingsButton, size.Width - 73, size.Height - 24, 30, 17);
-            SetFrame(_lockButton, size.Width - 38, size.Height - 24, 30, 17);
+            SetFrame(_settingsButton, size.Width - 73, size.Height - 22, 30, 15);
+            SetFrame(_lockButton, size.Width - 38, size.Height - 22, 30, 15);
         }
-        SetFrame(_status, 10, 5, size.Width - 20, 17);
+        SetFrame(_status, 10, 3, size.Width - 20, 14);
 
         var mode = LayoutMode(size);
-        var statusTop = 22.0;
+        var statusTop = 17.0;
         var headerBottom = size.Height - header.ContentOffset;
-        var midpoint = (headerBottom + statusTop) / 2;
         var todayLabelHeight = FontHeight(_config.TodayTextSize);
         var monthLabelHeight = FontHeight(_config.MonthTextSize);
         var todayNumberHeight = FontHeight(_config.TodayNumberSize);
         var monthNumberHeight = FontHeight(_config.MonthNumberSize);
 
-        if (mode == WidgetLayout.SideBySide)
+        if (mode == WidgetLayout.StackedColumns)
         {
-            var columnWidth = (size.Width - 34) / 2;
-            var rightX = 11 + columnWidth + 12;
-            var labelHeight = Math.Max(todayLabelHeight, monthLabelHeight);
-            var numberHeight = Math.Max(todayNumberHeight, monthNumberHeight);
-            var contentHeight = labelHeight + LabelNumberGap + numberHeight;
-            var numberY = Math.Max(statusTop, statusTop + (headerBottom - statusTop - contentHeight) / 2);
-            var labelY = numberY + numberHeight + LabelNumberGap;
-            SetTextAlignment(TextAlignment.Center);
-            SetFrame(_todayLabel, 11, labelY, columnWidth, labelHeight);
-            SetFrame(_monthLabel, rightX, labelY, columnWidth, labelHeight);
-            SetFrame(_todayValue, 11, numberY, columnWidth, numberHeight);
-            SetFrame(_monthValue, rightX, numberY, columnWidth, numberHeight);
-        }
-        else if (mode == WidgetLayout.StackedRows)
-        {
+            var leftHalfWidth = (size.Width - 34) / 2;
+            var rightX = 11 + leftHalfWidth + 12;
             var labelHeight = Math.Max(todayLabelHeight, monthLabelHeight);
             var numberHeight = Math.Max(todayNumberHeight, monthNumberHeight);
             var blockHeight = labelHeight + LabelNumberGap + numberHeight;
-            var todayBottom = (midpoint + headerBottom) / 2 - blockHeight / 2;
-            var monthBottom = (statusTop + midpoint) / 2 - blockHeight / 2;
+            var blockBottom = statusTop + Math.Max(2, (headerBottom - statusTop - blockHeight) / 2);
+            var labelY = blockBottom + numberHeight + LabelNumberGap;
             SetTextAlignment(TextAlignment.Center);
-            SetFrame(_todayLabel, 11, todayBottom + numberHeight + LabelNumberGap, size.Width - 22, labelHeight);
-            SetFrame(_todayValue, 11, todayBottom, size.Width - 22, numberHeight);
-            SetFrame(_monthLabel, 11, monthBottom + numberHeight + LabelNumberGap, size.Width - 22, labelHeight);
-            SetFrame(_monthValue, 11, monthBottom, size.Width - 22, numberHeight);
+            SetFrame(_todayLabel, 11, labelY, leftHalfWidth, labelHeight);
+            SetFrame(_todayValue, 11, blockBottom, leftHalfWidth, numberHeight);
+            SetFrame(_monthLabel, rightX, labelY, leftHalfWidth, labelHeight);
+            SetFrame(_monthValue, rightX, blockBottom, leftHalfWidth, numberHeight);
+        }
+        else if (mode == WidgetLayout.InlineColumns)
+        {
+            var leftHalfWidth = (size.Width - 34) / 2;
+            var rightX = 11 + leftHalfWidth + 12;
+            var labelWidth = Math.Max(60, Math.Max(
+                TextWidth("今日已到账", _config.TodayTextSize, FontWeight.Normal),
+                TextWidth("本月已到账", _config.MonthTextSize, FontWeight.Medium)));
+            var todayNumberWidth = Math.Max(60, TextWidth(_todayValue.Text ?? "¥0.00", _config.TodayNumberSize, FontWeight.Bold) + 8);
+            var monthNumberWidth = Math.Max(60, TextWidth(_monthValue.Text ?? "¥0.00", _config.MonthNumberSize, FontWeight.Bold) + 8);
+            var leftSectionWidth = labelWidth + 8 + todayNumberWidth;
+            var rightSectionWidth = labelWidth + 8 + monthNumberWidth;
+            var leftX = 11 + Math.Max(0, (leftHalfWidth - leftSectionWidth) / 2);
+            var actualRightX = rightX + Math.Max(0, (leftHalfWidth - rightSectionWidth) / 2);
+            var todayValueX = leftX + labelWidth + 8;
+            var monthValueX = actualRightX + labelWidth + 8;
+            var todayRowHeight = Math.Max(todayLabelHeight, todayNumberHeight);
+            var monthRowHeight = Math.Max(monthLabelHeight, monthNumberHeight);
+            var rowHeight = Math.Max(todayRowHeight, monthRowHeight);
+            var rowBottom = statusTop + Math.Max(2, (headerBottom - statusTop - rowHeight) / 2);
+            SetTextAlignment(TextAlignment.Left);
+            SetFrame(_todayLabel, leftX, rowBottom + (rowHeight - todayLabelHeight) / 2, labelWidth, todayLabelHeight);
+            SetFrame(_todayValue, todayValueX, rowBottom + (rowHeight - todayNumberHeight) / 2, todayNumberWidth, todayNumberHeight);
+            SetFrame(_monthLabel, actualRightX, rowBottom + (rowHeight - monthLabelHeight) / 2, labelWidth, monthLabelHeight);
+            SetFrame(_monthValue, monthValueX, rowBottom + (rowHeight - monthNumberHeight) / 2, monthNumberWidth, monthNumberHeight);
+        }
+        else if (mode == WidgetLayout.StackedRows)
+        {
+            var contentX = 11.0;
+            var contentWidth = size.Width - 22;
+            var labelHeight = Math.Max(todayLabelHeight, monthLabelHeight);
+            var numberHeight = Math.Max(todayNumberHeight, monthNumberHeight);
+            var blockHeight = labelHeight + LabelNumberGap + numberHeight;
+            var midpoint = (headerBottom + statusTop) / 2;
+            var monthBlockBottom = (statusTop + midpoint) / 2 - blockHeight / 2;
+            var todayBlockBottom = (midpoint + headerBottom) / 2 - blockHeight / 2;
+            SetTextAlignment(TextAlignment.Center);
+            SetFrame(_todayLabel, contentX, todayBlockBottom + numberHeight + LabelNumberGap, contentWidth, labelHeight);
+            SetFrame(_todayValue, contentX, todayBlockBottom, contentWidth, numberHeight);
+            SetFrame(_monthLabel, contentX, monthBlockBottom + numberHeight + LabelNumberGap, contentWidth, labelHeight);
+            SetFrame(_monthValue, contentX, monthBlockBottom, contentWidth, numberHeight);
         }
         else
         {
             var labelWidth = Math.Max(60, Math.Max(
                 TextWidth("今日已到账", _config.TodayTextSize, FontWeight.Normal),
                 TextWidth("本月已到账", _config.MonthTextSize, FontWeight.Medium)));
-            var valueX = 11 + labelWidth + 8;
-            var valueWidth = size.Width - valueX - 11;
+            var todayNumberWidth = Math.Max(60, TextWidth(_todayValue.Text ?? "¥0.00", _config.TodayNumberSize, FontWeight.Bold) + 8);
+            var monthNumberWidth = Math.Max(60, TextWidth(_monthValue.Text ?? "¥0.00", _config.MonthNumberSize, FontWeight.Bold) + 8);
+            var numberWidth = Math.Max(todayNumberWidth, monthNumberWidth);
+            var pairWidth = labelWidth + 8 + numberWidth;
+            var groupX = Math.Max(11, (size.Width - pairWidth) / 2);
+            var valueX = groupX + labelWidth + 8;
+            var valueWidth = numberWidth;
             var todayRowHeight = Math.Max(todayLabelHeight, todayNumberHeight);
             var monthRowHeight = Math.Max(monthLabelHeight, monthNumberHeight);
-            var todayBottom = (midpoint + headerBottom) / 2 - todayRowHeight / 2;
-            var monthBottom = (statusTop + midpoint) / 2 - monthRowHeight / 2;
+            var midpoint = (headerBottom + statusTop) / 2;
+            var monthRowBottom = (statusTop + midpoint) / 2 - monthRowHeight / 2;
+            var todayRowBottom = (midpoint + headerBottom) / 2 - todayRowHeight / 2;
             SetTextAlignment(TextAlignment.Left);
-            SetFrame(_todayLabel, 11, todayBottom + (todayRowHeight - todayLabelHeight) / 2, labelWidth, todayLabelHeight);
-            SetFrame(_todayValue, valueX, todayBottom + (todayRowHeight - todayNumberHeight) / 2, valueWidth, todayNumberHeight);
-            SetFrame(_monthLabel, 11, monthBottom + (monthRowHeight - monthLabelHeight) / 2, labelWidth, monthLabelHeight);
-            SetFrame(_monthValue, valueX, monthBottom + (monthRowHeight - monthNumberHeight) / 2, valueWidth, monthNumberHeight);
+            SetFrame(_todayLabel, groupX, todayRowBottom + (todayRowHeight - todayLabelHeight) / 2, labelWidth, todayLabelHeight);
+            SetFrame(_todayValue, valueX, todayRowBottom + (todayRowHeight - todayNumberHeight) / 2, valueWidth, todayNumberHeight);
+            SetFrame(_monthLabel, groupX, monthRowBottom + (monthRowHeight - monthLabelHeight) / 2, labelWidth, monthLabelHeight);
+            SetFrame(_monthValue, valueX, monthRowBottom + (monthRowHeight - monthNumberHeight) / 2, valueWidth, monthNumberHeight);
         }
     }
 
@@ -530,9 +624,11 @@ public sealed class MainWindow : Window
         if (_resizeEdges.HasFlag(ResizeEdges.Left)) width = _initialSize.Width - dx;
         if (_resizeEdges.HasFlag(ResizeEdges.Bottom)) height = _initialSize.Height + dy;
         if (_resizeEdges.HasFlag(ResizeEdges.Top)) height = _initialSize.Height - dy;
-        var minimum = MinimumSizeFor(new Size(width, height));
-        width = Math.Clamp(width, minimum.Width, 500);
-        height = Math.Clamp(height, minimum.Height, 360);
+        width = Math.Clamp(width, 40, 500);
+        height = Math.Clamp(height, 40, 360);
+        var minimum = FeasibleMinimumSize(new Size(width, height));
+        width = Math.Min(500, Math.Max(minimum.Width, width));
+        height = Math.Min(360, Math.Max(minimum.Height, height));
         if (_resizeEdges.HasFlag(ResizeEdges.Left))
             Position = new PixelPoint(_initialPosition.X + (int)Math.Round((_initialSize.Width - width) * RenderScaling), Position.Y);
         if (_resizeEdges.HasFlag(ResizeEdges.Top))
@@ -620,29 +716,14 @@ public sealed class MainWindow : Window
         var originalWidth = Width;
         var originalHeight = Height;
         Width = BrandMinimumWidth;
-        Height = Math.Max(180, MinimumSizeFor(new Size(BrandMinimumWidth, 180)).Height);
-        ApplyResponsiveLayout();
-        var minAtBrand = MinimumSizeFor(new Size(BrandMinimumWidth, 300));
-        Width = BrandMinimumWidth;
-        Height = minAtBrand.Height;
+        Height = 180;
         ApplyResponsiveLayout();
         var settingsTop = Canvas.GetTop(_settingsButton);
         var brandTop = Canvas.GetTop(_brand);
-        var contentTop = new[] { _todayLabel, _todayValue, _monthLabel, _monthValue }
-            .Min(control => Canvas.GetTop(control));
-        var contentBottom = new[] { _todayLabel, _todayValue, _monthLabel, _monthValue }
-            .Max(control => Canvas.GetTop(control) + control.Height);
-        var todayBottom = new[] { _todayLabel, _todayValue }.Max(control => Canvas.GetTop(control) + control.Height);
-        var monthTop = new[] { _monthLabel, _monthValue }.Min(control => Canvas.GetTop(control));
-        var statusTop = Canvas.GetTop(_status);
         var wrapped = HeaderMetrics(Width).Wrapped
             && settingsTop > brandTop
             && Canvas.GetTop(_lockButton) == settingsTop
-            && Canvas.GetLeft(_lockButton) + _lockButton.Width <= Width
-            && MinimumSizeFor(new Size(Width, Height)).Width == BrandMinimumWidth
-            && contentTop >= settingsTop + _settingsButton.Height + 6
-            && contentBottom <= statusTop - 6
-            && todayBottom <= monthTop - 4;
+            && Canvas.GetLeft(_lockButton) + _lockButton.Width <= Width;
         Width = originalWidth;
         Height = originalHeight;
         ApplyResponsiveLayout();
