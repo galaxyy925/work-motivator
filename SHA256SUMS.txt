@@ -1,0 +1,4 @@
+0917cf64153102b3cdbeec0d483cbde48cc468d37d3c07b15dfac408d028fc66  牛马打气站-v1.0.0-macOS-Universal.zip
+f56e0c940cb63fe530f25912c4d5051f78532dde60d4e1add04c5a8e0df92f55  SalaryWidget-v1.0.0-Source.zip
+f172efe4bb3b9da9ee544ea477d8addf156c00cf55a278af1cfa8ee05f892360  牛马打气站-v1.0.0-Windows-x64.zip
+20b7f19136841b07c1a595dc3d5ef7f30ec90f5b0bbcaf245309422be7e50792  NiuMaWidget-Windows-v1.0.0-Source.zip

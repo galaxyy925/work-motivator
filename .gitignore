@@ -1,0 +1,11 @@
+.DS_Store
+config.json
+.build/
+*.app
+bin/
+obj/
+publish/
+.vs/
+*.user
+__pycache__/
+*.pyc

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>NiuMaWidget.LogicTests</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../SalaryConfig.cs" Link="SalaryConfig.cs" />
+    <Compile Include="../SalaryEngine.cs" Link="SalaryEngine.cs" />
+    <Compile Include="../HolidayStore.cs" Link="HolidayStore.cs" />
+  </ItemGroup>
+</Project>
