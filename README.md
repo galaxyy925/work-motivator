@@ -10,8 +10,8 @@
 
 | 平台 | 文件 | 说明 |
 | --- | --- | --- |
-| macOS 13+ | `牛马打气站-v1.0.0-macOS-Universal.zip` | 同时支持 Apple 芯片和 Intel Mac |
-| Windows 10/11 x64 | `牛马打气站-v1.0.0-Windows-x64.zip` | 免安装单文件，无需安装 .NET |
+| macOS 13+ | `NiuMaWidget-v1.0.0-macOS-Universal.zip` | 同时支持 Apple 芯片和 Intel Mac |
+| Windows 10/11 x64 | `NiuMaWidget-v1.0.0-Windows-x64.zip` | 免安装单文件，无需安装 .NET |
 | 源码 | `SalaryWidget-v1.0.0-Source.zip` / `NiuMaWidget-Windows-v1.0.0-Source.zip` | 双平台完整源码 |
 | 校验 | `SHA256SUMS.txt` | 所有发布包的 SHA-256 |
 

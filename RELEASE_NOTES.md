@@ -4,8 +4,8 @@
 
 ## 下载
 
-- `牛马打气站-v1.0.0-macOS-Universal.zip`
-- `牛马打气站-v1.0.0-Windows-x64.zip`
+- `NiuMaWidget-v1.0.0-macOS-Universal.zip`
+- `NiuMaWidget-v1.0.0-Windows-x64.zip`
 - `SalaryWidget-v1.0.0-Source.zip`
 - `NiuMaWidget-Windows-v1.0.0-Source.zip`
 - `SHA256SUMS.txt`

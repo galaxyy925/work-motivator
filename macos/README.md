@@ -29,7 +29,7 @@
 在 Releases 页面下载最新通用安装包：
 
 ```text
-牛马打气站-v1.0.0-macOS-Universal.zip
+NiuMaWidget-v1.0.0-macOS-Universal.zip
 ```
 
 1. 解压 ZIP。
