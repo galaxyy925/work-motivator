@@ -10,9 +10,9 @@
 
 | 平台 | 文件 | 说明 |
 | --- | --- | --- |
-| macOS 13+ | `WorkMotivator-v1.0.0-macOS-Universal.zip` | 同时支持 Apple 芯片和 Intel Mac |
-| Windows 10/11 x64 | `WorkMotivator-v1.0.0-Windows-x64.zip` | 免安装单文件，无需安装 .NET |
-| 源码 | `WorkMotivator-v1.0.0-Source.zip` / `WorkMotivator-Windows-v1.0.0-Source.zip` | 双平台完整源码 |
+| macOS 13+ | `WorkMotivator-v1.0.1-macOS-Universal.zip` | 同时支持 Apple 芯片和 Intel Mac |
+| Windows 10/11 x64 | `WorkMotivator-v1.0.1-Windows-x64.zip` | 免安装单文件，无需安装 .NET |
+| 源码 | `WorkMotivator-v1.0.1-Source.zip` / `WorkMotivator-Windows-v1.0.1-Source.zip` | 双平台完整源码 |
 | 校验 | `SHA256SUMS.txt` | 所有发布包的 SHA-256 |
 
 安装包未进行 Apple / Microsoft 商业签名：
@@ -33,6 +33,7 @@
 - 背景颜色、背景透明度、通用文字颜色、文字透明度。
 - 自定义底部文案及颜色。
 - 锁定/解锁、拖动移动、边缘与四角缩放。
+- 宽度不足时，设置和锁定按钮自动换到品牌名下方；最小尺寸会加大行距和留白。
 - 窗口位置、尺寸和个性化设置自动保存。
 - 屏幕外窗口在再次启动时自动恢复到可见区域。
 

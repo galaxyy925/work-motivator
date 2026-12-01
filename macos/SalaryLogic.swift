@@ -31,8 +31,8 @@ struct SalaryConfig: Codable, Equatable {
     var monthNumberHex: String = "#FF9429"
     var statusText: String = "今天也在认真积累"
     var statusTextHex: String = "#FFFFFF"
-    var panelWidth: Double = 210
-    var panelHeight: Double = 132
+    var panelWidth: Double = 200
+    var panelHeight: Double = 160
 
     init() {}
 
@@ -103,8 +103,8 @@ struct SalaryConfig: Codable, Equatable {
         monthNumberHex = try values.decodeIfPresent(String.self, forKey: .monthNumberHex) ?? numberHex
         statusText = try values.decodeIfPresent(String.self, forKey: .statusText) ?? "今天也在认真积累"
         statusTextHex = try values.decodeIfPresent(String.self, forKey: .statusTextHex) ?? textHex
-        panelWidth = try values.decodeIfPresent(Double.self, forKey: .panelWidth) ?? 210
-        panelHeight = try values.decodeIfPresent(Double.self, forKey: .panelHeight) ?? 132
+        panelWidth = try values.decodeIfPresent(Double.self, forKey: .panelWidth) ?? 200
+        panelHeight = try values.decodeIfPresent(Double.self, forKey: .panelHeight) ?? 160
     }
 
     static func load(from url: URL) -> SalaryConfig {
@@ -154,7 +154,7 @@ struct SalaryConfig: Codable, Equatable {
         guard statusText.count <= 40 else {
             throw SalaryError.invalid("下方文案最多填写 40 个字符")
         }
-        guard (120...500).contains(panelWidth), (90...360).contains(panelHeight) else {
+        guard (80...500).contains(panelWidth), (90...360).contains(panelHeight) else {
             throw SalaryError.invalid("面板尺寸超出可用范围")
         }
     }

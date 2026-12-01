@@ -1,18 +1,24 @@
-# Work Motivator v1.0.0
+# Work Motivator v1.0.1
 
-首个公开版本，同时发布 macOS 通用版和 Windows 64 位便携版。
+维护版本，优化极窄窗口下的标题栏布局，并更新双平台安装包。
+
+## v1.0.1 更新
+
+- 当窗口宽度不足以并排显示品牌名、设置按钮和锁定按钮时，两个按钮自动移到品牌名下方。
+- 最小可缩放宽度改为品牌名宽度加左右边距，不再使用固定最小宽度。
+- 标题栏换行后自动增加内容所需的最小高度，避免金额区域与按钮重叠。
+- 最小尺寸增加文字行距和上下安全间距，并新增“最小尺寸无重叠”自动检查。
+- macOS 和 Windows 同步更新。
 
 ## 下载
 
-- `WorkMotivator-v1.0.0-macOS-Universal.zip`
-- `WorkMotivator-v1.0.0-Windows-x64.zip`
-- `WorkMotivator-v1.0.0-Source.zip`
-- `WorkMotivator-Windows-v1.0.0-Source.zip`
+- `WorkMotivator-v1.0.1-macOS-Universal.zip`
+- `WorkMotivator-v1.0.1-Windows-x64.zip`
+- `WorkMotivator-v1.0.1-Source.zip`
+- `WorkMotivator-Windows-v1.0.1-Source.zip`
 - `SHA256SUMS.txt`
 
-源码也可以在仓库的 `macos/` 和 `windows/` 目录中查看。
-
-## 主要功能
+## 功能
 
 - 今日已到账、本月已到账实时累计，金额保留两位小数。
 - 月薪/日薪、自定义工时和工作日。
@@ -36,8 +42,8 @@ macOS 版利用桌面层和台前调度兼容设置；Windows 版使用始终置
 
 - macOS 工资/配置逻辑 30 项检查通过。
 - Windows 工资/配置逻辑 26 项检查通过。
-- macOS 原生界面与布局自检通过。
-- Windows Avalonia 主窗口和设置窗口启动测试通过。
+- macOS 界面、布局和窄标题换行自检通过。
+- Windows 主窗口、设置窗口及窄标题换行测试通过。
 - 双平台发布包已检查架构、完整性和个人配置排除情况。
 
 ## 已知限制

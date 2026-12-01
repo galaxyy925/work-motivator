@@ -35,8 +35,8 @@ public sealed class SalaryConfig
     [JsonPropertyName("month_number_color")] public string MonthNumberHex { get; set; } = "#FF9429";
     [JsonPropertyName("status_text")] public string StatusText { get; set; } = "今天也在认真积累";
     [JsonPropertyName("status_text_color")] public string StatusTextHex { get; set; } = "#FFFFFF";
-    [JsonPropertyName("panel_width")] public double PanelWidth { get; set; } = 210;
-    [JsonPropertyName("panel_height")] public double PanelHeight { get; set; } = 132;
+    [JsonPropertyName("panel_width")] public double PanelWidth { get; set; } = 200;
+    [JsonPropertyName("panel_height")] public double PanelHeight { get; set; } = 160;
 
     [JsonIgnore] public static string DataDirectory =>
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "WorkMotivator");
@@ -94,7 +94,7 @@ public sealed class SalaryConfig
             TodayNumberSize is < 12 or > 30 || MonthNumberSize is < 12 or > 30)
             throw new ArgumentException("字体大小超出可用范围");
         if (StatusText.Length > 40) throw new ArgumentException("下方文案最多填写 40 个字符");
-        if (PanelWidth is < 120 or > 500 || PanelHeight is < 90 or > 360)
+        if (PanelWidth is < 80 or > 500 || PanelHeight is < 90 or > 360)
             throw new ArgumentException("面板尺寸超出可用范围");
     }
 

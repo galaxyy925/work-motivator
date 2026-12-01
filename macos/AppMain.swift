@@ -406,30 +406,57 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let normalLowerCentered = blockIsCentered([monthTitleLabel!, monthValue!], upperHalf: false, headerOffset: 32)
         let normalContentCentered = normalUpperCentered && normalLowerCentered
             && layoutMode(for: testFrame.size) == .inlineRows
-        let defaultUsesTwoRows = layoutMode(for: NSSize(width: 210, height: 132)) == .inlineRows
-        let narrowWidth = max(120, sideBySideMinimumSize().width - 10)
+        let defaultWidth: CGFloat = 200
+        let defaultHeight = twoRowMinimumSize(forWidth: defaultWidth).height
+        let defaultUsesTwoRows = layoutMode(for: NSSize(width: defaultWidth, height: defaultHeight)) == .inlineRows
+        let narrowWidth = max(80, sideBySideMinimumSize(forWidth: 210).width - 10)
         let narrowUsesStacked = layoutMode(for: NSSize(width: narrowWidth, height: 120)) == .stackedRows
-        let stackedMinimum = stackedMinimumSize()
-        let stackedSize = NSSize(width: max(120, stackedMinimum.width + 5), height: max(132, stackedMinimum.height + 10))
+        let stackedMinimum = stackedMinimumSize(forWidth: brandMinimumWidth)
+        let stackedSize = NSSize(width: brandMinimumWidth, height: max(160, stackedMinimum.height + 10))
         var stackedFrame = originalFrame
         stackedFrame.size = stackedSize
         panel.setFrame(stackedFrame, display: false)
+        let stackedHeaderOffset = headerMetrics(forWidth: stackedSize.width).contentOffset
         let stackedLayoutValid = layoutMode(for: stackedSize) == .stackedRows
             && todayTitleLabel.frame.minY >= todayValue.frame.maxY
             && monthTitleLabel.frame.minY >= monthValue.frame.maxY
             && todayTitleLabel.frame.maxX <= widgetView.bounds.width
             && monthValue.frame.maxX <= widgetView.bounds.width
-            && blockIsCentered([todayTitleLabel!, todayValue!], upperHalf: true, headerOffset: 32)
-            && blockIsCentered([monthTitleLabel!, monthValue!], upperHalf: false, headerOffset: 32)
+            && blockIsCentered([todayTitleLabel!, todayValue!], upperHalf: true, headerOffset: stackedHeaderOffset)
+            && blockIsCentered([monthTitleLabel!, monthValue!], upperHalf: false, headerOffset: stackedHeaderOffset)
         var compactFrame = originalFrame
-        compactFrame.size = NSSize(width: max(240, sideBySideMinimumSize().width + 10), height: 120)
+        let compactWidth = max(240, sideBySideMinimumSize(forWidth: 240).width + 10)
+        compactFrame.size = NSSize(width: compactWidth, height: max(140, sideBySideMinimumSize(forWidth: compactWidth).height))
         panel.setFrame(compactFrame, display: false)
         let compactLayoutValid = layoutMode(for: compactFrame.size) == .sideBySide
             && todayTitleLabel.frame.maxX <= monthTitleLabel.frame.minX
             && todayValue.frame.maxX <= monthValue.frame.minX
             && todayValue.frame.minY >= statusLabel.frame.maxY - 1
-            && minimumWidgetSize(for: compactFrame.size).height <= 120
-        let compactContentCentered = groupIsVerticallyCentered([todayTitleLabel!, todayValue!, monthTitleLabel!, monthValue!], headerOffset: 30)
+            && minimumWidgetSize(for: compactFrame.size).height <= compactFrame.size.height
+        let compactHeaderOffset = headerMetrics(forWidth: compactFrame.size.width).contentOffset
+        let compactContentCentered = groupIsVerticallyCentered([todayTitleLabel!, todayValue!, monthTitleLabel!, monthValue!], headerOffset: compactHeaderOffset)
+        let wrappedSize = NSSize(width: brandMinimumWidth, height: max(180, stackedMinimum.height + 40))
+        var wrappedFrame = originalFrame
+        wrappedFrame.size = wrappedSize
+        panel.setFrame(wrappedFrame, display: false)
+        let wrappedHeaderValid = headerMetrics(forWidth: wrappedSize.width).wrapped
+            && settingsButton.frame.minY < brandLabel.frame.minY
+            && lockButton.frame.minY == settingsButton.frame.minY
+            && lockButton.frame.maxX <= wrappedSize.width
+            && minimumWidgetSize(for: NSSize(width: wrappedSize.width, height: wrappedSize.height)).width == brandMinimumWidth
+        let defaultHeaderInline = !headerMetrics(forWidth: 200).wrapped
+        let exactMinimum = stackedMinimumSize(forWidth: brandMinimumWidth)
+        var exactMinFrame = originalFrame
+        exactMinFrame.size = NSSize(width: brandMinimumWidth, height: exactMinimum.height)
+        panel.setFrame(exactMinFrame, display: false)
+        let contentViews: [NSView] = [todayTitleLabel!, todayValue!, monthTitleLabel!, monthValue!]
+        let contentTopEdge = contentViews.map { $0.frame.maxY }.max() ?? 0
+        let contentBottomEdge = contentViews.map { $0.frame.minY }.min() ?? 0
+        let todayBottomEdge = min(todayTitleLabel.frame.minY, todayValue.frame.minY)
+        let monthTopEdge = max(monthTitleLabel.frame.maxY, monthValue.frame.maxY)
+        let minimumLayoutNoOverlap = contentTopEdge <= settingsButton.frame.minY - 6
+            && contentBottomEdge >= statusLabel.frame.maxY + 6
+            && todayBottomEdge >= monthTopEdge + 4
         panel.setFrame(originalFrame, display: false)
         config = originalConfig
         config.locked = true
@@ -452,8 +479,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             && lockedResizeDisabled && unlockedResizeEnabled && offscreenRecoveryValid
             && lockedCursorRectsRemoved && unlockedCursorRectsAdded && defaultUsesTwoRows && narrowUsesStacked
             && normalContentCentered && stackedLayoutValid && compactContentCentered
+            && wrappedHeaderValid && defaultHeaderInline && minimumLayoutNoOverlap
         print("屏幕外恢复：\(offscreenRecoveryValid)")
-        print("布局规则：默认两行 \(defaultUsesTwoRows)，窄版数字下置 \(narrowUsesStacked && stackedLayoutValid)，并排 \(compactLayoutValid)，上下半区居中 \(normalContentCentered)，并排居中 \(compactContentCentered)")
+        print("布局规则：默认两行 \(defaultUsesTwoRows)，窄版数字下置 \(narrowUsesStacked && stackedLayoutValid)，并排 \(compactLayoutValid)，上下半区居中 \(normalContentCentered)，并排居中 \(compactContentCentered)，窄宽度按钮换行 \(wrappedHeaderValid)，默认标题同排 \(defaultHeaderInline)，最小尺寸无重叠 \(minimumLayoutNoOverlap)")
         print("缩放权限：锁定禁止 \(lockedResizeDisabled)，解锁允许 \(unlockedResizeEnabled)，边缘热区 \(widgetView.edgeCursorRectCount)/8")
         print("颜色核对：今日 \(todayValue.textColor?.hexString ?? "nil")/\(config.todayNumberHex) = \(todayColorFixed)，本月 \(monthValue.textColor?.hexString ?? "nil")/\(config.monthNumberHex) = \(monthColorFixed)，文案 \(statusLabel.textColor?.hexString ?? "nil")/\(config.statusTextHex) = \(statusColorFixed)")
         print("界面自检：输入框 \(inputs)/7，颜色选择器 \(colorWells)/7，滑块 \(sliders)/6，两位小数 \(amountFormatIsValid)，自定义文案 \(statusLabel.stringValue == config.statusText)，刷新后颜色固定 \(colorsAreFixed)，边缘缩放布局 \(resizeLayoutValid)")
@@ -517,7 +545,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         panel.isOpaque = false
         panel.backgroundColor = .clear
         panel.hasShadow = true
-        panel.contentMinSize = NSSize(width: 120, height: 90)
+        panel.contentMinSize = NSSize(width: 80, height: 90)
         panel.contentMaxSize = NSSize(width: 500, height: 360)
         panel.hidesOnDeactivate = false
         panel.isReleasedWhenClosed = false
@@ -583,8 +611,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     private func layoutMode(for size: NSSize) -> WidgetLayout {
-        let sideBySideMinimum = sideBySideMinimumSize()
-        let inlineMinimum = twoRowMinimumSize()
+        let sideBySideMinimum = sideBySideMinimumSize(forWidth: size.width)
+        let inlineMinimum = twoRowMinimumSize(forWidth: size.width)
         if size.width >= sideBySideMinimum.width
             && (size.height < inlineMinimum.height || size.width > max(210, sideBySideMinimum.width)) {
             return .sideBySide
@@ -600,10 +628,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     private func fontHeight(_ font: NSFont) -> CGFloat {
-        ceil(font.ascender - font.descender + font.leading + 6)
+        ceil(font.ascender - font.descender + font.leading + 8)
     }
 
-    private func sideBySideMinimumSize() -> NSSize {
+    private var labelNumberGap: CGFloat { 8 }
+    private var bottomReserved: CGFloat { 48 }
+
+    private var brandMinimumWidth: CGFloat {
+        ceil(22 + textWidth("Work Motivator", font: NSFont.systemFont(ofSize: 10, weight: .semibold)))
+    }
+
+    private func headerMetrics(forWidth width: CGFloat) -> (wrapped: Bool, contentOffset: CGFloat) {
+        let brandWidth = textWidth("Work Motivator", font: NSFont.systemFont(ofSize: 10, weight: .semibold))
+        let requiredWidth = 22 + brandWidth + 8 + 30 + 4 + 30
+        let wrapped = width < requiredWidth
+        return (wrapped, wrapped ? 58 : 32)
+    }
+
+    private func sideBySideMinimumSize(forWidth width: CGFloat? = nil) -> NSSize {
         let todayTextFont = NSFont.systemFont(ofSize: config.todayTextSize)
         let monthTextFont = NSFont.systemFont(ofSize: config.monthTextSize, weight: .medium)
         let todayNumberFont = NSFont.monospacedDigitSystemFont(ofSize: config.todayNumberSize, weight: .bold)
@@ -612,10 +654,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let rightColumn = max(textWidth("本月已到账", font: monthTextFont), textWidth(monthValue?.stringValue ?? "¥0.00", font: monthNumberFont))
         let labelHeight = max(fontHeight(todayTextFont), fontHeight(monthTextFont))
         let numberHeight = max(fontHeight(todayNumberFont), fontHeight(monthNumberFont))
-        return NSSize(width: ceil(22 + leftColumn + 12 + rightColumn), height: max(100, 30 + labelHeight + 4 + numberHeight + 28))
+        let headerOffset = headerMetrics(forWidth: width ?? widgetView.bounds.width).contentOffset
+        return NSSize(width: ceil(22 + leftColumn + 12 + rightColumn), height: max(140, headerOffset + labelHeight + labelNumberGap + numberHeight + bottomReserved))
     }
 
-    private func twoRowMinimumSize() -> NSSize {
+    private func twoRowMinimumSize(forWidth width: CGFloat? = nil) -> NSSize {
         let todayTextFont = NSFont.systemFont(ofSize: config.todayTextSize)
         let monthTextFont = NSFont.systemFont(ofSize: config.monthTextSize, weight: .medium)
         let todayNumberFont = NSFont.monospacedDigitSystemFont(ofSize: config.todayNumberSize, weight: .bold)
@@ -624,33 +667,29 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let numberWidth = max(textWidth(todayValue?.stringValue ?? "¥0.00", font: todayNumberFont), textWidth(monthValue?.stringValue ?? "¥0.00", font: monthNumberFont))
         let todayRowHeight = max(fontHeight(todayTextFont), fontHeight(todayNumberFont))
         let monthRowHeight = max(fontHeight(monthTextFont), fontHeight(monthNumberFont))
-        return NSSize(width: ceil(22 + labelWidth + 8 + numberWidth), height: max(132, 32 + todayRowHeight + 6 + monthRowHeight + 28))
+        let headerOffset = headerMetrics(forWidth: width ?? widgetView.bounds.width).contentOffset
+        return NSSize(width: ceil(22 + labelWidth + 8 + numberWidth), height: max(144, headerOffset + todayRowHeight + 8 + monthRowHeight + bottomReserved))
     }
 
-    private func stackedMinimumSize() -> NSSize {
+    private func stackedMinimumSize(forWidth width: CGFloat? = nil) -> NSSize {
         let todayTextFont = NSFont.systemFont(ofSize: config.todayTextSize)
         let monthTextFont = NSFont.systemFont(ofSize: config.monthTextSize, weight: .medium)
         let todayNumberFont = NSFont.monospacedDigitSystemFont(ofSize: config.todayNumberSize, weight: .bold)
         let monthNumberFont = NSFont.monospacedDigitSystemFont(ofSize: config.monthNumberSize, weight: .bold)
-        let contentWidth = max(
-            textWidth("今日已到账", font: todayTextFont),
-            textWidth("本月已到账", font: monthTextFont),
-            textWidth(todayValue?.stringValue ?? "¥0.00", font: todayNumberFont),
-            textWidth(monthValue?.stringValue ?? "¥0.00", font: monthNumberFont)
-        )
         let labelHeight = max(fontHeight(todayTextFont), fontHeight(monthTextFont))
         let numberHeight = max(fontHeight(todayNumberFont), fontHeight(monthNumberFont))
-        return NSSize(width: ceil(22 + contentWidth), height: max(132, 32 + 2 * (labelHeight + 4 + numberHeight) + 28))
+        let headerOffset = headerMetrics(forWidth: width ?? brandMinimumWidth).contentOffset
+        return NSSize(width: brandMinimumWidth, height: max(144, headerOffset + 2 * (labelHeight + labelNumberGap + numberHeight) + bottomReserved))
     }
 
     private func minimumWidgetSize(for size: NSSize) -> NSSize {
         switch layoutMode(for: size) {
         case .sideBySide:
-            return sideBySideMinimumSize()
+            return sideBySideMinimumSize(forWidth: size.width)
         case .stackedRows:
-            return stackedMinimumSize()
+            return stackedMinimumSize(forWidth: size.width)
         case .inlineRows:
-            return twoRowMinimumSize()
+            return twoRowMinimumSize(forWidth: size.width)
         }
     }
 
@@ -659,10 +698,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     private func layoutWidgetViews(for size: NSSize) {
-        brandLabel.frame = NSRect(x: 11, y: size.height - 24, width: max(40, size.width - 90), height: 16)
-        settingsButton.frame = NSRect(x: size.width - 73, y: size.height - 24, width: 30, height: 17)
-        lockButton.frame = NSRect(x: size.width - 38, y: size.height - 24, width: 30, height: 17)
+        let header = headerMetrics(forWidth: size.width)
+        brandLabel.frame = NSRect(x: 11, y: size.height - 24, width: header.wrapped ? brandMinimumWidth - 22 : max(40, size.width - 90), height: 16)
+        if header.wrapped {
+            settingsButton.frame = NSRect(x: 11, y: size.height - 47, width: 30, height: 17)
+            lockButton.frame = NSRect(x: 45, y: size.height - 47, width: 30, height: 17)
+        } else {
+            settingsButton.frame = NSRect(x: size.width - 73, y: size.height - 24, width: 30, height: 17)
+            lockButton.frame = NSRect(x: size.width - 38, y: size.height - 24, width: 30, height: 17)
+        }
         statusLabel.frame = NSRect(x: 10, y: 5, width: size.width - 20, height: 17)
+        let contentTop = size.height - header.contentOffset
 
         let todayTextFont = NSFont.systemFont(ofSize: config.todayTextSize)
         let monthTextFont = NSFont.systemFont(ofSize: config.monthTextSize, weight: .medium)
@@ -674,12 +720,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             let rightX = 11 + columnWidth + 12
             let labelHeight = max(fontHeight(todayTextFont), fontHeight(monthTextFont))
             let numberHeight = max(fontHeight(todayNumberFont), fontHeight(monthNumberFont))
-            let contentHeight = labelHeight + 4 + numberHeight
-            let headerBottom = size.height - 30
+            let contentHeight = labelHeight + labelNumberGap + numberHeight
+            let headerBottom = contentTop
             let statusTop = statusLabel.frame.maxY
             let availableHeight = headerBottom - statusTop
             let numberY = max(statusTop, statusTop + (availableHeight - contentHeight) / 2)
-            let labelY = numberY + numberHeight + 4
+            let labelY = numberY + numberHeight + labelNumberGap
             todayTitleLabel.alignment = .center
             monthTitleLabel.alignment = .center
             todayValue.alignment = .center
@@ -693,8 +739,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             let contentWidth = size.width - 22
             let labelHeight = max(fontHeight(todayTextFont), fontHeight(monthTextFont))
             let numberHeight = max(fontHeight(todayNumberFont), fontHeight(monthNumberFont))
-            let blockHeight = labelHeight + 4 + numberHeight
-            let headerBottom = size.height - 32
+            let blockHeight = labelHeight + labelNumberGap + numberHeight
+            let headerBottom = contentTop
             let statusTop = statusLabel.frame.maxY
             let midpoint = (headerBottom + statusTop) / 2
             let todayBlockBottom = (midpoint + headerBottom) / 2 - blockHeight / 2
@@ -703,9 +749,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             monthTitleLabel.alignment = .center
             todayValue.alignment = .center
             monthValue.alignment = .center
-            todayTitleLabel.frame = NSRect(x: contentX, y: todayBlockBottom + numberHeight + 4, width: contentWidth, height: labelHeight)
+            todayTitleLabel.frame = NSRect(x: contentX, y: todayBlockBottom + numberHeight + labelNumberGap, width: contentWidth, height: labelHeight)
             todayValue.frame = NSRect(x: contentX, y: todayBlockBottom, width: contentWidth, height: numberHeight)
-            monthTitleLabel.frame = NSRect(x: contentX, y: monthBlockBottom + numberHeight + 4, width: contentWidth, height: labelHeight)
+            monthTitleLabel.frame = NSRect(x: contentX, y: monthBlockBottom + numberHeight + labelNumberGap, width: contentWidth, height: labelHeight)
             monthValue.frame = NSRect(x: contentX, y: monthBlockBottom, width: contentWidth, height: numberHeight)
         case .inlineRows:
             todayTitleLabel.alignment = .left
@@ -721,7 +767,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             let monthNumberHeight = fontHeight(monthNumberFont)
             let todayRowHeight = max(todayLabelHeight, todayNumberHeight)
             let monthRowHeight = max(monthLabelHeight, monthNumberHeight)
-            let headerBottom = size.height - 32
+            let headerBottom = contentTop
             let statusTop = statusLabel.frame.maxY
             let midpoint = (headerBottom + statusTop) / 2
             let todayRowBottom = (midpoint + headerBottom) / 2 - todayRowHeight / 2

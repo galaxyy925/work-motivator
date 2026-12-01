@@ -30,7 +30,8 @@ public sealed class App : Application
                     await Dispatcher.UIThread.InvokeAsync(() =>
                     {
                         window.OpenSettingsForTest();
-                        Console.WriteLine($"WIN_UI_SELF_TEST main={window.ClientSize.Width}x{window.ClientSize.Height} settings={window.SettingsVisible} holidays={holidays.AvailableYears.Count}");
+                        var headerWrap = window.ValidateHeaderWrap();
+                        Console.WriteLine($"WIN_UI_SELF_TEST main={window.ClientSize.Width}x{window.ClientSize.Height} settings={window.SettingsVisible} holidays={holidays.AvailableYears.Count} headerWrap={headerWrap}");
                         window.CloseForTest();
                     });
                 });
